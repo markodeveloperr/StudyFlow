@@ -6,4 +6,6 @@ obaveza kao i praćenje broja bodova, ocena i ostalih akademskih aktivnosti.
 Trenutne funkcije su:
 	- Dodavanje predmeta
 	- Lista predmate
+	- Brisanje predmeta
+	- Započeta je implementacija Aktivnosti za predmete.
 	

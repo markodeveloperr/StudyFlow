@@ -27,24 +27,10 @@ public class Main {
     		System.out.println(Colors.RESET + "──────────────────────────────────────────────────\n");
 	
 	        System.out.println(Colors.CYAN + "> " + Colors.WHITE + "Zdravo" +  mfu.getWelcomeMessage() + "\n" + Colors.RESET);   
-	        
-	        /*
-	        System.out.println(Colors.CYAN + "> " + Colors.WHITE + "Aktivnosti " + Colors.CYAN + "---------------\n");
-	        System.out.println(Colors.GREEN + "  [" + Colors.WHITE + "1" + Colors.GREEN + "]" + Colors.RESET + "  Dodaj zadatak");
-	        System.out.println(Colors.GREEN + "  [" + Colors.WHITE + "2" + Colors.GREEN + "]" + Colors.RESET + "  Lista zadataka\n");
-	        
-	        System.out.println(Colors.GREEN + "  [" + Colors.WHITE + "3" + Colors.GREEN + "]" + Colors.RESET + "  Dodaj kolokvijum");
-	        System.out.println(Colors.GREEN + "  [" + Colors.WHITE + "4" + Colors.GREEN + "]" + Colors.RESET + "  Lista kolokvijuma\n");
-	        
-	        System.out.println(Colors.GREEN + "  [" + Colors.WHITE + "5" + Colors.GREEN + "]" + Colors.RESET + "  Dodaj ispit");
-	        System.out.println(Colors.GREEN + "  [" + Colors.WHITE + "6" + Colors.GREEN + "]" + Colors.RESET + "  Lista ispita\n");
-	        */
-	        
+
 	        System.out.println(Colors.CYAN + "> " + Colors.WHITE + "Predmeti " + Colors.CYAN + "-----------------\n");
-	        System.out.println(Colors.GREEN + "  [" + Colors.WHITE + "7" + Colors.GREEN + "]" + Colors.RESET + "  Dodaj novi predmet");
-	        System.out.println(Colors.GREEN + "  [" + Colors.WHITE + "8" + Colors.GREEN + "]" + Colors.RESET + "  Obrisi predmet");
-	        System.out.println(Colors.GREEN + "  [" + Colors.WHITE + "9" + Colors.GREEN + "]" + Colors.RESET + "  Lista predmeta\n");
-	        
+	        System.out.println(Colors.GREEN + "  [" + Colors.WHITE + "1" + Colors.GREEN + "]" + Colors.RESET + "  Dodaj predmet");
+	        System.out.println(Colors.GREEN + "  [" + Colors.WHITE + "2" + Colors.GREEN + "]" + Colors.RESET + "  Lista predmeta\n");
 	        
 	        System.out.println(Colors.CYAN + "> " + Colors.WHITE + "Ostale opcije " + Colors.CYAN + "------------\n");
 	        System.out.println(Colors.RED + "  [" + Colors.WHITE + "0" + Colors.RED + "]" + Colors.RESET + "  Izadji\n");
@@ -56,18 +42,9 @@ public class Main {
 	        myInput.nextLine(); //Trošimo preostali enter iz Int-a
 	        
 	        switch(odabir) {
-	        	case 1:
 	        	
 	        	//--------------------------------------------------------------------------------------------------------------
-	        	case 2: 
-	        		sc.clearShell(); 
-	        		System.out.println("Opcija 1"); 
-	        		myInput.nextLine(); break; //Fix enter
-	        	
-	        	case 3: sc.clearShell(); System.out.println("Opcija 3"); myInput.nextLine(); break; //Fix enter
-	        	
-	        	//--------------------------------------------------------------------------------------------------------------
-	        	case 4: 
+	        	case 1: 
 	        		sc.clearShell(); 
 	        		System.out.println("─────────────── " + Colors.CYAN + "Dodavanje predmeta" + Colors.RESET + " ───────────────\n");
 	        		
@@ -81,49 +58,98 @@ public class Main {
 	        		String imeProfesora = myInput.nextLine();
 	        		System.out.print("\n");
 	        		
-	        		System.out.println("──────────────────────────────────────────────────\n");
-	        		
 	        		System.out.print(Colors.CYAN + "> " + Colors.WHITE + "Kratak opis predmeta:\n\n  " + Colors.RESET);
 	        		String kratakOpis = myInput.nextLine();
 	        		System.out.print("\n");
-	    
-	        		predmet.setPredmet(imePredmeta, imeProfesora, kratakOpis);
 	        		
 	        		System.out.println("──────────────────────────────────────────────────\n");
 	        		
-	        		listaPredmeta.dodajPredmet(predmet);
-	        		
-	        		System.out.print(Colors.GREEN + ">" + Colors.WHITE + " Uspesno ste uneli predmet!" + Colors.RESET);
+	        		if (predmet.setPredmet(imePredmeta, imeProfesora, kratakOpis)) {
+	        		    listaPredmeta.dodajPredmet(predmet);
+	        		    System.out.print(Colors.GREEN + ">" + Colors.WHITE + " Uspesno ste uneli predmet!" + Colors.RESET);
+		        		
+	        		} 
+	        		else {
+
+	        		    System.out.println(Colors.RED + "[ERROR] " + Colors.RESET + "Morate uneti sve podatke!");	                    
+
+	        		}
 	        		
 	        		myInput.nextLine();
 	        		
 	        		break;
 	            
 	        	//--------------------------------------------------------------------------------------------------------------	
-	        	case 5: 
+	        	case 2: 
 	        		sc.clearShell(); 
 	        		System.out.println("───────────────── " + Colors.CYAN + "Lista predmeta" + Colors.RESET + " ─────────────────\n");
 	        		
-	        		if (listaPredmeta.getPredmeti().isEmpty()) {
-	        			System.out.print(Colors.RED + "[ERROR] " + Colors.RESET + "Nema predmeta u listi, prazna je!");
-	        		}
-	        		
-	        		else {
-	        			int i = 1;
-	        			for (Predmet p : listaPredmeta.getPredmeti()){
-	        				System.out.printf(Colors.CYAN + "%d. " + Colors.WHITE + "Predmet: " + p.getPredmet() + "\n   Profesor: " + p.getProfesor() + "\n" + Colors.RESET, i);
-	        				System.out.println("\n------------------------\n");
-	        				i++;
-	        			}
-	        		}
-	        		
-	        		myInput.nextLine(); break; 
-	        		
+	        	    if (listaPredmeta.prikaziPredmete()) {
+	        	    	myInput.nextLine();
+	        	        break;
+	        	    }
+	        	    
+	    	        System.out.println(Colors.GREEN + "  [" + Colors.WHITE + "1" + Colors.GREEN + "]" + Colors.RESET + "  Dodaj aktivnost");
+	    	        System.out.println(Colors.GREEN + "  [" + Colors.WHITE + "2" + Colors.GREEN + "]" + Colors.RESET + "  Detalji predmeta\n");
+	    	        System.out.println(Colors.RED + "  [" + Colors.WHITE + "3" + Colors.RED + "]" + Colors.RESET + "  Obrisi predmet\n");
+	    	        System.out.println(Colors.YELLOW + "  [" + Colors.WHITE + "0" + Colors.YELLOW + "]" + Colors.RESET + "  Vrati se u meni\n");
+	        	    
+	    	        System.out.println("──────────────────────────────────────────────────\n");
+	    	        
+	    	        System.out.print(Colors.GREEN + ">" + Colors.WHITE + " Vas odabir: " + Colors.RESET);
+	    	        
+	    	        int odabirListaPredmeta = myInput.nextInt();
+	    	        myInput.nextLine();
+	    	        
+	    	        switch(odabirListaPredmeta) {
+	    	        	case 1: System.out.println("Dodajemo aktivnost neku"); myInput.nextLine(); break;
+	    	        		
+	    	        	case 2: 
+	    	        	    System.out.print(Colors.GREEN + ">" + Colors.WHITE + " Redni broj predmeta: " + Colors.RESET);
 
-	            
+	    	        	        int redniBrojPredmeta1 = myInput.nextInt();
+	    	        	        myInput.nextLine();
+
+	    	        	        sc.clearShell(); 
+	    	        	        listaPredmeta.detaljiPredmeta(redniBrojPredmeta1 - 1);
+	    	        	        break;
+	    	        	
+	    	        	case 3: 
+	    	        		System.out.print(Colors.GREEN + ">" + Colors.WHITE + " Redni broj predmeta: " + Colors.RESET); 
+	    	        		int redniBrojPredmeta2 = myInput.nextInt();
+	    	        		myInput.nextLine();
+
+	    	        		if (listaPredmeta.obrisiPredmet(redniBrojPredmeta2-1)) {
+	    	        		    System.out.println(Colors.GREEN + ">" + Colors.WHITE + " Uspesno ste obrisali predmet!" + Colors.RESET);
+	    	        		}
+	    	        		
+	    	        		else {
+	    	        		    System.out.println(Colors.RED + "\n[ERROR] " + Colors.RESET + "Ne postoji predmet sa tim rednim brojem!");
+	    	        		    myInput.nextLine();
+	    	        		}
+	    	        		
+	    	        		break;
+	    	        	    
+	    	        		
+	    	        	case 0: break;
+	    	        		
+	    	        	default:
+	    	        		System.out.println(Colors.RED + "\n[ERROR] " + Colors.RESET + "Odabrali ste nepostojacu opciju!");
+	    	        		myInput.nextLine(); 
+	    	        		break;
+	    	        }
+	    	        
+	    	        myInput.nextLine();
+	    	        
+	    	        break;
+	        		
 	        	//--------------------------------------------------------------------------------------------------------------
 	        	
 	        	case 0: sc.clearShell(); System.out.println(Colors.WHITE + "Izlazak iz programa..." + mfu.getExitMessage()); break;
+	        	
+	        	default: System.out.println(Colors.RED + "\n[ERROR] " + Colors.RESET + "Odabrali ste nepostojacu opciju!"); 
+	        	myInput.nextLine();
+	        	break;
 	        }
     	}
         

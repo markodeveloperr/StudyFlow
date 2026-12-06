@@ -1,12 +1,24 @@
 package SFPackage;
+import java.util.ArrayList;
 
 public class Predmet {
 	private String imePredmeta, imeProfesora, kratakOpis;
+	private ArrayList<Aktivnost> aktivnosti = new ArrayList<>();
 	
-	public void setPredmet(String imePredmeta, String imeProfesora, String kratakOpis){
+	public boolean setPredmet(String imePredmeta, String imeProfesora, String kratakOpis) {
+		
+        if (imePredmeta == null || imePredmeta.isBlank() ||
+            imeProfesora == null || imeProfesora.isBlank() ||
+            kratakOpis == null || kratakOpis.isBlank()) {
+
+        		return false;
+        }
+        
 		this.imePredmeta = imePredmeta;
 		this.imeProfesora = imeProfesora;
 		this.kratakOpis = kratakOpis;
+		
+		return true;
 	}
 	
 	public String getPredmet() {
@@ -21,4 +33,11 @@ public class Predmet {
 		return kratakOpis;
 	}
 	
+    public void dodajAktivnost(Aktivnost aktivnost) {
+        aktivnosti.add(aktivnost);
+    }
+
+    public ArrayList<Aktivnost> getAktivnosti() {
+        return aktivnosti;
+    }
 }
